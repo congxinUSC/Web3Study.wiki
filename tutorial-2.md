@@ -262,11 +262,11 @@ Listening on localhost:8545
 
 这里的privateKey项应填写testrpc中给出的地一个私钥。响应应该是一个0x开头的十六进制数字，表示的是这个私钥对应帐号的地址。可以对比一下与testrpc中显示的结果是否相同。
 
-![login1](../images/part2/login1.png "login1")
+[[images/part2/login1.png|login1]]
 
 相似的，我们仅仅把目标端口号修改为23457，请求体中的私钥改为testrpc中的第二个私钥，重复此操作。
 
-![login2](../images/part2/login2.png "login2")
+[[images/part2/login2.png|login2]]
 
 之后我们用地一个帐号来部署智能合约，发送GET请求http://localhost:23456/api/deploy，得到的也是0x开头的十六进制数字，不过这个数字是协议部署的地址而非某个帐号的地址。
 
