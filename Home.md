@@ -1,1 +1,1 @@
-Welcome to the Web3Study wiki!
+# Welcome to the Web3Study wiki!
