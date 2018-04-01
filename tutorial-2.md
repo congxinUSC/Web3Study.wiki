@@ -270,7 +270,7 @@ Listening on localhost:8545
 
 之后我们用地一个帐号来部署智能合约，发送GET请求http://localhost:23456/api/deploy，得到的也是0x开头的十六进制数字，不过这个数字是协议部署的地址而非某个帐号的地址。
 
-![deploy](../images/part2/deploy.png "deploy")
+[[images/part2/deploy.png|deploy]]
 
 我们还需要让第二个帐号与只能合约建立连接，发送POST请求http://localhost:23457/api/connect：
 
@@ -282,7 +282,7 @@ Listening on localhost:8545
 
 address 项是我们刚刚得到的合约地址。一切正常将得到响应：
 
-![connect](../images/part2/connect.png "connect")
+[[images/part2/connect.png|connect]]
 
 之后我们从第一个帐号分别向第一个和第二个帐号写几条消息，发送POST请求http://localhost:23456/api/write：
 
@@ -295,7 +295,7 @@ address 项是我们刚刚得到的合约地址。一切正常将得到响应：
 
 类似地，可以修改address为第二个帐号的地址并向第二个帐号发送消息。
 
-![write](../images/part2/write.png "write")
+[[images/part2/write.png|write]]
 
 我向个帐号分别写了三条消息。现在我们尝试让第二个帐号读取写给自己的消息，发送POST请求http://localhost:23457/api/read：
 
@@ -307,11 +307,11 @@ address 项是我们刚刚得到的合约地址。一切正常将得到响应：
 
 得到结果如下：
 
-![read_decrypt_success](../images/part2/read_decrypt_success.png "read and decrypted successfully")
+[[images/part2/read_decrypt_success.png|read_decrypt_success]]
 
 再试试读取“不该读”的内容（发往第一个帐号的消息）：
 
-![read_decrypt_fail](../images/part2/read_decrypt_fail.png "read but failed to decrypt")
+[[images/part2/read_decrypt_fail.png|read_decrypt_fail]]
 
 大功告成！有兴趣的读者还可以观察一下每一步操作后打开testrpc的终端中的输出。
 
