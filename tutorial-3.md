@@ -179,33 +179,33 @@ api.post('/consult', (req, res) => {
 
 我们首先尝试下在没有授权的情况下从端口号为23456的用户给23457用户写入记录，如同预料，返回的event中显示写入失败：
 
-![reject](../images/part3/reject.png "reject")
+[[images/part3/reject.png|reject]]
 
 这里有一点看着比较奇怪的地方就是返回值中的 _isSet 项并非想象中的 false 而是 null 。这个我个人认为是当前版本 web3.js API 不能正确区分不同种类的零值的一个 bug 。目前没有找到确切的证据证明这一点，但是我有两个侧面的依据让我认为这一猜想正确的可能性较大。一是整数 0 在返回值中也显示是 null ，二是 solidity 中支持枚举类型，但是返回枚举类型时仍然会以整数值的形式给出，而这一点是官方文档中给出明确声明的。另外还有一个与 web3.js 没有直接关联的证据是 JavaScript 自身的零值设置本身就非常混乱。
 
 不管怎么说，应该尝试读取一下23457用户的记录来进一步验证写入被拒绝：
 
-![proof_of_write_rejection](../images/part3/proof_of_write_rejection.png "proof of write rejection")
+[[images/part3/proof_of_write_rejection.png|proof_of_write_rejection]]
 
 然后我们尝试在23456用户没有成为医生的前提下让23457用户给23456用户授权修改自己的记录，仍然操作失败：
 
-![fail_consult](../images/part3/fail_consult.png "fail to consult")
+[[images/part3/fail_consult.png|fail_consult]]
 
 现在让23456用户成为医生：
 
-![become_doctor](../images/part3/become_doctor.png "become doctor")
+[[images/part3/become_doctor.png|become_doctor]]
 
 此时再进行授权操作，应当成功：
 
-![success_consult](../images/part3/success_consult.png "consult success")
+[[images/part3/success_consult.png|success_consult]]
 
 作为被授权医生的23456用户再尝试写入操作：
 
-![success_write](../images/part3/success_write.png "write success")
+[[images/part3/success_write.png|success_write]]
 
 最后我们读取出来验证一下：
 
-![read_one_record](../images/part3/read_one_record.png "read success")
+[[images/part3/read_one_record.png|read_one_record]]
 
 实际上这个测试没有验证所有情况下程序的运行结果正确。我私下里是进行了完整的实验验证的，但是要全部贴在这里就非常冗长了，因此只挑几个重点的给出。读者可以在自己实现到这一步后加以验证。当然如果发现了我哪里写错了也欢迎指正！
 
