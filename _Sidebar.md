@@ -1,4 +1,4 @@
-Home
+[[Home]]
 - Tutorial
 - 中文教程
     1. [[tutorial_ch 1]]
