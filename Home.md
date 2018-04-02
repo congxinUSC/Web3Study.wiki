@@ -5,6 +5,7 @@ This is basically the tutorial for building the DApp in the main repository. Cur
 ## Table of contents
 - Tutorial in English (not ready yet)
 - 中文教程
-    1. [[tutorial_ch 1]]
-    2. [[tutorial_ch 2]]
-    3. [[tutorial_ch 3]]
+    1. [[tutorial_ch-1]]
+    2. [[tutorial_ch-2]]
+    3. [[tutorial_ch-3]]
+    4. [[tutorial_ch-4]]
